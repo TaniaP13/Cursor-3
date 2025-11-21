@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Widget Preview - Repair Cost Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  
+  <!-- Widget JavaScript -->
+  <script src="app 7/js/widget.js"></script>
+  
+  <style>
+    /* Preview Banner */
+    .preview-banner {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .preview-banner h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    .preview-banner p {
+      margin: 0.5rem 0 0 0;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+  </style>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+</head>
+
+<body class="d-flex flex-column h-100 theme-soft">
+
+<!-- Preview Banner -->
+<div class="preview-banner">
+  <h2>🔍 Widget Preview Mode</h2>
+  <p>This is a standalone preview of the Repair Cost Workspace widget</p>
+</div>
+
+<header class="sticky-top">
+  <!-- Header content if needed -->
+</header>
+
+<main class="flex-shrink-0">
+  <div class="container border app-shell" id="container-border">
+    <section class="app-header">
+      <div class="app-badge">Cost Planner</div>
+      <h1>Repair Cost Workspace</h1>
+      <p class="app-header-copy">Compare vendor offers, control margins, and keep every service line item audit-ready in a single responsive surface.</p>
+      <div class="app-meta">
+        <span class="meta-chip">Multi-vendor</span>
+        <span class="meta-chip">Margin focused</span>
+        <span class="meta-chip">Live sync</span>
+      </div>
+    </section>
+
+    <table class="table app-table">
+      <tbody>
+      <tr>
+      </tr></tbody></table>
+
+    <table class="table app-table">
+    <thead>
+    <tr>
+      <th scope="col" class="header1">#</th>
+      <th scope="col" class="headerRecord">Record</th>
+      <th scope="col" class="headerCostCategory">Cost category</th>
+      <th scope="col" class="headerQty">Qty</th>
+      <th scope="col" class="headerNetPrice">Net Price</th>
+      <th scope="col" class="headerNetPriceTotal">Net Price Total</th>
+      <th scope="col" class="headerNetDiscount">Net Discount</th>
+      <th scope="col" class="headerSalesTaxDiscount">Sales Tax Discount</th>
+      <th scope="col" class="headerSalesTaxinPercentDiscount">Sales Tax in Percent Discount</th>
+      <th scope="col" class="headerSalesTaxinPercent">Sales Tax in Percent</th>
+      <th scope="col" class="headerGrossDiscount">Gross Discount</th>
+      <th scope="col" class="headerSalesTaxAmount">Sales Tax Amount</th>
+      <th scope="col" class="headerGrossPrice">Gross Price</th>
+        <th scope="col" class="headerOffer">Vendor Offer<span class="tooltip-icon" tabindex="0">?</span><span class="tooltip-text">This column is only for comparison of what the vendor offered. It will not be used for anything else.</span></th>
+      <th scope="col" class="headerExpectedCost">Expected Cost</th>
+        <th scope="col" class="headerNetCost">Net Cost</th>
+      <th scope="col" class="headerExpectedCostTotal">Expected Cost Total</th>
+      <th scope="col" class="headerExpectedMargin">Expected Margin</th>
+      <th scope="col" class="headerCost">Cost</th>
+      <th scope="col" class="headerCostTotal">Cost Total</th>
+      <th scope="col" class="headerContributionMargin">Contribution Margin</th>
+      <th scope="col" class="headerNeedAssembly">Need Assembly</th>
+    </tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+  </table>
+
+    <div class="action-bar">
+      <div class="button-stack d-grid gap-2 d-md-flex justify-content-md-start">
+        <button class="btn btn-dark action-btn" type="button" id="apply-widget-button">Apply</button>
+        <button class="btn btn-dark action-btn" type="button" id="add-row-widget-button"  data-bs-toggle="modal" data-bs-target="#New_Diagnosis">Add New Diagnosis</button>
+        <button class="btn btn-dark action-btn" type="button" id="add-article-row-widget-button-wt1"  data-bs-toggle="modal" data-bs-target="#New_Wheel_And_Tier">Add New Wheel and Tire</button>
+        <button class="btn btn-dark action-btn" type="button" id="add-service-row-widget-button">Add Service</button>
+        <button class="btn btn-dark action-btn" type="button" id="add-unique-service-row-widget-button">Add Unique Painting Article</button>
+        <button class="btn btn-dark action-btn" type="button" id="close-widget-button">Close</button>
+        <button class="btn btn-dark action-btn" type="button" id="update-widget-button" style="display:none;">Update</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Modal: New Diagnosis -->
+<div class="modal fade" id="New_Diagnosis" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content modal-panel">
+      <div class="modal-body">
+        <table class="table popup-table app-table">
+          <thead>
+          <tr>
+            <th scope="col">Expected Cost from Sales</th>
+            <th scope="col">Informationen für die Diagnose</th>
+          </tr>
+          </thead>
+          <tbody id="table-body-new-diagnosis">
+          <tr>
+            <td><input id="ND_Cost" class="form-control input-required" required ></td>
+            <td><textarea id="ND_Information"  class="form-control note-field"  rows="5"></textarea></td>
+          </tr>
+          </tbody>
+        </table>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-dark action-btn" id="popup-add-row-widget-button">Create New Diagnosis</button>
+          <button type="button" class="btn btn-dark action-btn ghost-btn" id="popup-close" data-bs-dismiss="modal">Close</button>
+        </div>
+        <span class="loader"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: New Wheel and Tire -->
+<div class="modal fade" id="New_Wheel_And_Tier" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-xl">
+        <div class="modal-content modal-panel">
+            <div class="modal-body">
+                <form>
+                    <div class="form-group mb-3">
+                        <label for="WT_Name">Name</label>
+                        <input id="WT_Name" type="text" class="form-control input-required" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="WT_Net_Price">Net price</label>
+                        <input type="number" class="form-control input-required" id="WT_Net_Price" aria-describedby="emailHelp" placeholder="" value="0.00" required>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="WT_Tax_Type">Tax Type</label>
+                        <select class="form-control input-required" id="WT_Tax_Type" required>
+                            <option value="Regelbesteuert">Regelbesteuert</option>
+                            <option value="Differenzbesteuert">Differenzbesteuert</option>
+                        </select>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="WT_Needs_to_be_ordered">
+                        <label class="form-check-label" for="WT_Needs_to_be_ordered">Needs to be ordered</label>
+                    </div>
+                </form>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-dark action-btn" id="popup-add-row-widget-button-wt">Create New Wheel and Tier</button>
+                    <button type="button" class="btn btn-dark action-btn ghost-btn" id="popup-close-wt" data-bs-dismiss="modal">Close</button>
+                </div>
+                <span class="loader"></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+<style>
+  @media (max-width: 767px) {
+    .button-close {
+      border-radius:0px 0px 0px 0px;
+    }
+  }
+  @media (min-width: 768px) {
+    .button-close {
+      border-radius:0px 0px 0px 25px;
+    }
+  }
+  .line5 {
+    height: 5px;
+  }
+  .line50 {
+    height: 50px;
+  }
+
+  .loader {
+    display: none !important;
+    width: 48px;
+    height: 48px;
+    border: 2px solid #5464f2;
+    border-radius: 50%;
+    display: inline-block;
+    position: absolute;
+    top :100px;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+  }
+  .loader::after,
+  .loader::before {
+    content: '';
+    box-sizing: border-box;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: #FF3D00;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  .loader::before {
+    left: auto;
+    top: auto;
+    right: 0;
+    bottom: 0;
+  }
+  @keyframes rotation {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .popup-blur {
+    filter: blur(3px)
+  }
+
+  .hide-header {
+      display: none;
+  }
+
+   /*
+       Tooltip
+    */
+  .headerOffer {
+      position: relative;
+      font-size: 0.9rem;
+      color: #414346;
+      font-family: Zoho_Puvi_Medium, sans-serif;
+  }
+  .tooltip-icon {
+      display: inline-block;
+      margin-left: 6px;
+      width: 16px;
+      height: 16px;
+      line-height: 15px;
+      text-align: center;
+      border-radius: 50%;
+      background: #ddd;
+      color: #333;
+      font-weight: bold;
+      font-size: 0.8rem;
+      cursor: help;
+      transition: background 0.2s;
+  }
+
+  .tooltip-icon:hover {
+      background: #ccc;
+  }
+  .tooltip-text {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: 120%;
+      left: 50%;
+      transform: translateX(-50%) translateY(5px);
+      background: #222;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 10;
+  }
+  .tooltip-text::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 5px;
+      border-style: solid;
+      border-color: #222 transparent transparent transparent;
+  }
+  .tooltip-icon:hover + .tooltip-text,
+  .tooltip-icon:focus + .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+  }
+
+    /*
+        Color Validation
+    */
+    .valid
+    {
+        background-color:#19c019 !important;
+    }
+    .invalid
+    {
+        background-color:red !important;
+    }
+
+  :root {
+    --app-bg: #eef1ff;
+    --app-shell-bg: #ffffff;
+    --app-primary: #5464f2;
+    --app-primary-strong: #454fe0;
+    --app-accent: #2bd5c4;
+    --app-border: #e0e5ff;
+    --app-border-strong: #c4cbfd;
+    --app-text-primary: #182035;
+    --app-text-muted: #5f6786;
+    --app-table-stripe: #f9f9ff;
+    --app-shadow-soft: 0 24px 60px rgba(84, 100, 242, 0.15);
+  }
+
+  body.theme-soft {
+    font-family: 'Inter', 'Zoho_Puvi_Medium', sans-serif;
+    background: radial-gradient(circle at top, rgba(84,100,242,0.15), transparent 55%) fixed, var(--app-bg);
+    color: var(--app-text-primary);
+    min-height: 100vh;
+  }
+
+  header,
+  main {
+    padding-inline: clamp(0.5rem, 2vw, 2.5rem);
+  }
+
+  .app-shell {
+    background: var(--app-shell-bg);
+    border: 1px solid var(--app-border);
+    border-radius: 26px;
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+    width: min(1200px, 95vw);
+    margin-inline: auto;
+    margin-top: clamp(1rem, 2vw, 2rem);
+    box-shadow: var(--app-shadow-soft);
+  }
+
+  .app-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .app-header h1 {
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 600;
+    margin: 0;
+    color: var(--app-text-primary);
+  }
+
+  .app-header-copy {
+    color: var(--app-text-muted);
+    margin: 0;
+    font-size: 1rem;
+    max-width: 720px;
+  }
+
+  .app-badge {
+    align-self: flex-start;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    border-radius: 999px;
+    border: 1px solid rgba(84, 100, 242, 0.25);
+    color: var(--app-primary);
+    background: rgba(84, 100, 242, 0.08);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .app-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .meta-chip {
+    padding: 0.35rem 0.9rem;
+    border-radius: 12px;
+    background: var(--app-table-stripe);
+    color: var(--app-text-muted);
+    font-size: 0.85rem;
+    border: 1px solid var(--app-border);
+  }
+
+  .app-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 1.5rem;
+    background: #fff;
+  }
+
+  .app-table thead th {
+    background: rgba(84, 100, 242, 0.08);
+    color: var(--app-text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border: none;
+    vertical-align: middle;
+    padding: 0.95rem 0.85rem;
+  }
+
+  .app-table tbody td {
+    border-color: rgba(224, 229, 255, 0.8);
+    font-size: 0.92rem;
+    color: var(--app-text-primary);
+    padding: 0.85rem;
+    vertical-align: middle;
+  }
+
+  .app-table tbody tr:nth-child(odd) {
+    background: var(--app-table-stripe);
+  }
+
+  .app-table tbody tr:hover {
+    background: rgba(84, 100, 242, 0.08);
+  }
+
+  .filled-row {
+      background: rgba(43, 213, 196, 0.15);
+  }
+
+  .action-bar {
+    width: 100%;
+    position: sticky;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.7), #ffffff 65%);
+    border-top: 1px solid var(--app-border);
+    padding: 1rem 0.5rem;
+    margin-top: 0.5rem;
+    backdrop-filter: blur(8px);
+    z-index: 5;
+  }
+
+  .button-stack {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .action-btn {
+    min-width: 180px;
+    padding: 0.65rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, var(--app-primary), var(--app-primary-strong));
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    box-shadow: 0 10px 25px rgba(84,100,242,0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 15px 30px rgba(84,100,242,0.3);
+  }
+
+  .action-btn:focus-visible {
+    outline: 3px solid rgba(84,100,242,0.3);
+    outline-offset: 2px;
+  }
+
+  .ghost-btn {
+    background: rgba(84, 100, 242, 0.08);
+    color: var(--app-primary);
+    border: 1px solid rgba(84, 100, 242, 0.25);
+    box-shadow: none;
+  }
+
+  .action-bar .ghost-btn {
+    background: rgba(255,255,255,0.65);
+    border-color: var(--app-border);
+    color: var(--app-text-primary);
+  }
+
+  .modal-panel {
+    border: 1px solid var(--app-border);
+    border-radius: 22px;
+    box-shadow: var(--app-shadow-soft);
+    background: #fff;
+  }
+
+  .modal-body {
+    padding: 2rem;
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .modal-dialog {
+      position: static;
+      margin: 2rem auto;
+  }
+
+  .modal-dialog-xl {
+      position: static;
+      max-width: 640px;
+      margin: 2rem auto;
+  }
+
+  .modal-body label {
+    font-weight: 500;
+    color: var(--app-text-muted);
+  }
+
+  .modal-body .form-control,
+  .modal-body .form-select {
+    min-height: 44px;
+    border-radius: 14px;
+    border: 1px solid var(--app-border-strong);
+    background: rgba(84,100,242,0.04);
+    color: var(--app-text-primary);
+  }
+
+  .modal-body .form-control:focus,
+  .modal-body .form-select:focus {
+    border-color: var(--app-primary);
+    box-shadow: 0 0 0 3px rgba(84,100,242,0.15);
+  }
+
+  .input-required {
+    border-left: 4px solid var(--app-primary);
+  }
+
+  .note-field {
+    min-height: 120px;
+    resize: vertical;
+    border-radius: 16px !important;
+  }
+
+  .tooltip-icon {
+      background: rgba(84, 100, 242, 0.15);
+      color: var(--app-primary);
+      border: 1px solid rgba(84, 100, 242, 0.3);
+  }
+
+  .tooltip-icon:hover {
+      background: rgba(84, 100, 242, 0.3);
+      color: #fff;
+  }
+
+  .tooltip-text {
+      background: #1f2547;
+      border-radius: 10px;
+  }
+
+  .tooltip-text::after {
+      border-color: #1f2547 transparent transparent transparent;
+  }
+
+  .headerOffer {
+      color: var(--app-text-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      font-family: inherit;
+      letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 992px) {
+    .action-btn {
+      min-width: 100%;
+    }
+    .action-bar {
+      position: static;
+      border-radius: 20px;
+      margin-top: 1.5rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .app-header h1 {
+      font-size: 1.6rem;
+    }
+    .app-shell {
+      padding: 1.25rem;
+    }
+  }
+</style>
+
+<!-- Note: Widget functionality depends on Zoho SDK and may have limited functionality in preview mode -->
+<script>
+  // Console message for preview mode
+  console.log('%c🔍 Widget Preview Mode', 'font-size: 16px; font-weight: bold; color: #667eea;');
+  console.log('%cNote: Some features may not work outside of the Zoho environment', 'font-style: italic; color: #764ba2;');
+  
+  // Handle Zoho SDK functions that may not be available
+  if (typeof ZOHO === 'undefined') {
+    window.ZOHO = {
+      embeddedApp: {
+        init: function() { console.log('Zoho SDK mock: init'); },
+        on: function() { console.log('Zoho SDK mock: on'); }
+      }
+    };
+  }
+</script>
+
+</body>
+</html>
